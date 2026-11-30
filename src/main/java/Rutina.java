@@ -1,12 +1,19 @@
 public class Rutina {
 
+    private String nombre;
+    private int maxEjercicios;
+    private int maxEstiramientos;
+
     public Rutina(String nombre, int maxEjercicios, int maxEstiramientos) {
         // Inicialización de la rutina
+        this.nombre = nombre;
+        this.maxEjercicios = maxEjercicios;
+        this.maxEstiramientos = maxEstiramientos;
     }
 
     public String getNombre() {
         // Devuelve el nombre de la rutina
-        return null; // @todo MODIFICAR PARA DEVOLVER EL NOMBRE DE LA RUTINA
+        return nombre; // @todo MODIFICAR PARA DEVOLVER EL NOMBRE DE LA RUTINA
     }
 
     public String[] getEjercicios() {
