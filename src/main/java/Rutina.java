@@ -94,16 +94,21 @@ public class Rutina {
     public String toRawString() {
         StringBuilder sb = new StringBuilder();
         sb.append(nombre).append("\n");
-        for (int i = 0; i < numEjercicios; i++) {
-            if (i > 0) sb.append("\n");
-            sb.append(ejercicios[i]);
+        if (numEjercicios == 0 && numEstiramientos == 0){
+            sb.append("ESTIRAMIENTOS").append("\n").append("=====").append("\n");
+        } else {
+            for (int i = 0; i < numEjercicios; i++) {
+                if (i > 0) sb.append("\n");
+                sb.append(ejercicios[i]);
+            }
+
+            sb.append("\nESTIRAMIENTOS\n");
+            for (int i = 0; i < numEstiramientos; i++) {
+                if (i > 0) sb.append("\n");
+                sb.append(estiramientos[i]);
+            }
+            sb.append("\n=====\n");
         }
-        sb.append("ESTIRAMIENTOS");
-        for (int i = 0; i < numEstiramientos; i++) {
-            if (i > 0) sb.append("\n");
-            sb.append(estiramientos[i]);
-        }
-        sb.append("\n").append("=====").append("\n");
         return sb.toString();
     }
 
