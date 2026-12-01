@@ -13,6 +13,9 @@ public class CatalogoDeRutinas {
     }
 
     public boolean agregarRutina(Rutina rutina) {
+        if (rutinas == null) {
+            return false;
+        }
         if (numRutinas < maxRutinasEnCatalogo) {
             rutinas[numRutinas] = rutina;
             numRutinas++;
