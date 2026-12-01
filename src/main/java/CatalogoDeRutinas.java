@@ -37,8 +37,10 @@ public class CatalogoDeRutinas {
     }
 
     public boolean catalogoCompleto() {
-        // Comprueba si el catálogo de rutinas está completo
-        return false; // @todo MODIFICAR PARA DEVOLVER SI ESTÁ COMPLETO
+        if (numRutinas >= maxRutinasEnCatalogo) {
+            return true;
+        }
+        return false;
     }
 
     public int numRutinas() {
