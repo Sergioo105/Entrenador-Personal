@@ -4,14 +4,23 @@ public class CatalogoDeRutinas {
 
     private int maxRutinasEnCatalogo;
     private int numRutinas;
+    private Rutina[] rutinas;
 
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
         this.maxRutinasEnCatalogo = maxRutinasEnCatalogo;
+        this.numRutinas = 0;
+        this.rutinas = new Rutina[this.maxRutinasEnCatalogo];
     }
 
     public boolean agregarRutina(Rutina rutina) {
-        // Añade una rutina al catálogo (si está completo, muestra un mensaje de error)
-        return false; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO LA RUTINA
+        if (numRutinas < maxRutinasEnCatalogo) {
+            rutinas[numRutinas] = rutina;
+            numRutinas++;
+            return true;
+        } else {
+            System.out.print("No se pueden añadir más rutinas.");
+            return false;
+        }
     }
 
     public Rutina[] buscarRutinaPorNombre(String texto) {
