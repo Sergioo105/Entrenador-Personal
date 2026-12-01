@@ -51,18 +51,22 @@ public class Rutina {
 
     @Override
     public String toString() {
+        // Devuelve una representación en forma de cadena de la rutina, para mostrar por pantalla
         return null;
     }
 
     public String toRawString() {
+        // Devuelve una representación en forma de cadena de la rutina sin formato, para guardar en archivo
         return null;
     }
 
     public int getMaxEjercicios() {
+        // Devuelve el máximo de ejercicios permitidos en la rutina
         return 0;
     }
 
     public int getMaxEstiramientos() {
+        // Devuelve el máximo de estiramientos permitidos en la rutina
         return 0;
     }
 }
