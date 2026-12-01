@@ -27,8 +27,17 @@ public class CatalogoDeRutinas {
     }
 
     public Rutina[] buscarRutinaPorNombre(String texto) {
-        // Busca rutinas cuyo nombre contenga el texto (sin distinguir mayúsculas) y devuelve todas las encontradas
-        return null; // @todo MODIFICAR PARA DEVOLVER LAS RUTINAS ENCONTRADAS
+        Rutina[] aux = new Rutina[numRutinas];
+        for (int i = 0; i < numRutinas; i++) {
+            if (texto.toLowerCase().equals(rutinas[i].getNombre().toLowerCase())) {
+                aux[i] = rutinas[i];
+            }
+        }
+        Rutina[] aux2 = new Rutina[0];
+        if(aux == null){
+            return aux2;
+        }
+        return aux;
     }
 
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
