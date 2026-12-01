@@ -28,22 +28,28 @@ public class CatalogoDeRutinas {
 
 
     public Rutina[] buscarRutinaPorNombre(String texto) {
+        Rutina[] vacio = new Rutina[0];
+        if (texto == null) {
+            return vacio;
+        }
+
         int contador = 0;
-        Rutina[] aux = new Rutina[numRutinas];
         for (int i = 0; i < numRutinas; i++) {
-            if (texto.toLowerCase().equals(rutinas[i].getNombre().toLowerCase()) ||
-                    texto.toUpperCase().equals(rutinas[i].getNombre().toUpperCase()) ||
-                    texto.equals(rutinas[i].getNombre())) {
-                aux[i] = rutinas[i];
+            if (rutinas[i] !=null && rutinas[i].getNombre() != null &&
+                rutinas[i].getNombre().equalsIgnoreCase(texto)) {
                 contador++;
             }
         }
-        aux = new Rutina[contador];
-        Rutina[] long0 = new Rutina[0];
-        if(aux == null){
-            return long0;
+        Rutina[] resultado = new Rutina[contador];
+        int pos = 0;
+        for (int i = 0; i < contador; i++) {
+            if (rutinas[i] !=null && rutinas[i].getNombre() != null &&
+                    rutinas[i].getNombre().equalsIgnoreCase(texto)) {
+                resultado[pos] = rutinas[i];
+                pos++;
+            }
         }
-        return aux;
+        return resultado;
     }
 
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
