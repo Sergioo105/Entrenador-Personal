@@ -27,15 +27,20 @@ public class CatalogoDeRutinas {
     }
 
     public Rutina[] buscarRutinaPorNombre(String texto) {
+        int contador = 0;
         Rutina[] aux = new Rutina[numRutinas];
         for (int i = 0; i < numRutinas; i++) {
-            if (texto.toLowerCase().equals(rutinas[i].getNombre().toLowerCase())) {
+            if (texto.toLowerCase().equals(rutinas[i].getNombre().toLowerCase()) ||
+                    texto.toUpperCase().equals(rutinas[i].getNombre().toUpperCase()) ||
+                    texto.equals(rutinas[i].getNombre())) {
                 aux[i] = rutinas[i];
+                contador++;
             }
         }
-        Rutina[] aux2 = new Rutina[0];
+        aux = new Rutina[contador];
+        Rutina[] long0 = new Rutina[0];
         if(aux == null){
-            return aux2;
+            return long0;
         }
         return aux;
     }
