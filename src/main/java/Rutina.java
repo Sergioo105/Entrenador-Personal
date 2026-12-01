@@ -3,11 +3,19 @@ public class Rutina {
     private String nombre;
     private int maxEjercicios;
     private int maxEstiramientos;
+    private String[] ejericios;
+    private String[] estiramientos;
+    private int numEjercicios;
+    private int numEstiramientos;
 
     public Rutina(String nombre, int maxEjercicios, int maxEstiramientos) {
         this.nombre = nombre;
         this.maxEjercicios = maxEjercicios;
         this.maxEstiramientos = maxEstiramientos;
+        this.ejericios = new String[maxEjercicios];
+        this.estiramientos = new String[maxEstiramientos];
+        this.numEjercicios = 0;
+        this.numEstiramientos = 0;
     }
 
     public String getNombre() {
@@ -21,40 +29,53 @@ public class Rutina {
 
     public String[] getEstiramientos() {
         String[] estiramientos = new String[numEstiramientos()];
-        return null;
+        return estiramientos;
     }
 
     public boolean agregarEjercicio(String ejercicio) {
-        // Añade un ejercicio a la rutina (si está completa, muestra un mensaje de error)
-        return false; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL EJERCICIO
+        if (numEjercicios < maxEjercicios) {
+            ejericios[numEjercicios] = ejercicio;
+            numEjercicios++;
+            return true;
+        } else {
+            System.out.println("Error");
+            return false;
+        }
     }
 
     public boolean agregarEstiramiento(String estiramiento) {
-        // Añade un estiramiento a la rutina (si está completa, muestra un mensaje de error)
-        return false; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL ESTIRAMIENTO
+        if (numEstiramientos < maxEstiramientos) {
+            estiramientos[numEjercicios] = estiramiento;
+            numEstiramientos++;
+            return true;
+        } else {
+            System.out.println("Error");
+            return false;
+        }
     }
 
     public boolean ejerciciosCompletos() {
-        // Comprueba si la rutina tiene el máximo de ejercicios
-        return false; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS EJERCICIOS
+        if (numEjercicios == maxEjercicios)
+            return true;
+        return false;
     }
 
     public boolean estiramientosCompletos() {
-        // Comprueba si la rutina tiene el máximo de estiramientos
-        return false; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS ESTIRAMIENTOS
+        if (numEstiramientos == maxEstiramientos)
+            return true;
+        return false;
     }
 
     public int numEjercicios() {
-        return maxEjercicios;
+        return numEjercicios;
     }
 
     public int numEstiramientos() {
-        return maxEstiramientos;
+        return numEstiramientos;
     }
 
     @Override
     public String toString() {
-        // Devuelve una representación en forma de cadena de la rutina, para mostrar por pantalla
         return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
@@ -64,12 +85,10 @@ public class Rutina {
     }
 
     public int getMaxEjercicios() {
-        // Devuelve el máximo de ejercicios permitidos en la rutina
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE EJERCICIOS
+        return maxEjercicios;
     }
 
     public int getMaxEstiramientos() {
-        // Devuelve el máximo de estiramientos permitidos en la rutina
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE ESTIRAMIENTOS
+        return maxEstiramientos;
     }
 }
