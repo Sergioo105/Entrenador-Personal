@@ -11,17 +11,17 @@ public class Rutina {
     }
 
     public String getNombre() {
-        return nombre; // @todo MODIFICAR PARA DEVOLVER EL NOMBRE DE LA RUTINA
+        return nombre;
     }
 
     public String[] getEjercicios() {
-        // Devuelve los ejercicios de la rutina (array de longitud igual al número de ejercicios actuales)
-        return null; // @todo MODIFICAR PARA DEVOLVER LOS EJERCICIOS DE LA RUTINA
+        String[] ejercicios = new String[numEjercicios()];
+        return ejercicios;
     }
 
     public String[] getEstiramientos() {
-        // Devuelve los estiramientos de la rutina (array de longitud igual al número de estiramientos actuales)
-        return null; // @todo MODIFICAR PARA DEVOLVER LOS ESTIRAMIENTOS DE LA RUTINA
+        String[] estiramientos = new String[numEstiramientos()];
+        return null;
     }
 
     public boolean agregarEjercicio(String ejercicio) {
@@ -45,13 +45,11 @@ public class Rutina {
     }
 
     public int numEjercicios() {
-        // Devuelve el número de ejercicios de la rutina
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE EJERCICIOS
+        return maxEjercicios;
     }
 
     public int numEstiramientos() {
-        // Devuelve el número de estiramientos de la rutina
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE ESTIRAMIENTOS
+        return maxEstiramientos;
     }
 
     @Override
