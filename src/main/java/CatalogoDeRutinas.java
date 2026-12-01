@@ -2,8 +2,11 @@ import java.io.IOException;
 
 public class CatalogoDeRutinas {
 
+    private int maxRutinasEnCatalogo;
+    private int numRutinas;
+
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
-        // Inicialización del catálogo de rutinas
+        this.maxRutinasEnCatalogo = maxRutinasEnCatalogo;
     }
 
     public boolean agregarRutina(Rutina rutina) {
@@ -30,8 +33,7 @@ public class CatalogoDeRutinas {
     }
 
     public int numRutinas() {
-        // Devuelve el número de rutinas en el catálogo
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RUTINAS
+        return numRutinas;
     }
 
     public void eliminarRutina(Rutina seleccionada) {
