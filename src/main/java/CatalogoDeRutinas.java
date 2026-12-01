@@ -26,6 +26,7 @@ public class CatalogoDeRutinas {
         }
     }
 
+
     public Rutina[] buscarRutinaPorNombre(String texto) {
         int contador = 0;
         Rutina[] aux = new Rutina[numRutinas];
