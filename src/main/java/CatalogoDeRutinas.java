@@ -18,7 +18,7 @@ public class CatalogoDeRutinas {
             numRutinas++;
             return true;
         } else {
-            System.out.print("No se pueden añadir más rutinas.");
+            System.out.print("No se pueden añadir más rutinas.\n");
             return false;
         }
     }
