@@ -3,7 +3,7 @@ public class Rutina {
     private String nombre;
     private int maxEjercicios;
     private int maxEstiramientos;
-    private String[] ejericios;
+    private String[] ejercicios;
     private String[] estiramientos;
     private int numEjercicios;
     private int numEstiramientos;
@@ -12,7 +12,7 @@ public class Rutina {
         this.nombre = nombre;
         this.maxEjercicios = maxEjercicios;
         this.maxEstiramientos = maxEstiramientos;
-        this.ejericios = new String[maxEjercicios];
+        this.ejercicios = new String[maxEjercicios];
         this.estiramientos = new String[maxEstiramientos];
         this.numEjercicios = 0;
         this.numEstiramientos = 0;
@@ -23,33 +23,37 @@ public class Rutina {
     }
 
     public String[] getEjercicios() {
-        String[] ejercicios = new String[numEjercicios()];
-        return ejercicios;
+        String[] copia = new String[numEjercicios()];
+        for (int i = 0; i < numEjercicios; i++)
+            copia[i] = ejercicios[i];
+        return copia;
     }
 
     public String[] getEstiramientos() {
-        String[] estiramientos = new String[numEstiramientos()];
-        return estiramientos;
+        String[] copia = new String[numEstiramientos()];
+        for (int i = 0; i < numEjercicios; i++)
+            copia[i] = estiramientos[i];
+        return copia;
     }
 
     public boolean agregarEjercicio(String ejercicio) {
         if (numEjercicios < maxEjercicios) {
-            ejericios[numEjercicios] = ejercicio;
+            ejercicios[numEjercicios] = ejercicio;
             numEjercicios++;
             return true;
         } else {
-            System.out.println("Error");
+            System.out.print("No se pueden añadir más ejercicios.\n");
             return false;
         }
     }
 
     public boolean agregarEstiramiento(String estiramiento) {
         if (numEstiramientos < maxEstiramientos) {
-            estiramientos[numEjercicios] = estiramiento;
+            estiramientos[numEstiramientos] = estiramiento;
             numEstiramientos++;
             return true;
         } else {
-            System.out.println("Error");
+            System.out.println("No se pueden añadir más estiramientos.\n");
             return false;
         }
     }
@@ -79,10 +83,10 @@ public class Rutina {
         StringBuilder sb = new StringBuilder();
         sb.append("Rutina: ").append(nombre).append("\n");
         sb.append("Ejercicios: ").append(numEjercicios).append("/").append(maxEjercicios);
-        for (int i = 0; i < maxEjercicios; i++)
-            sb.append(ejericios[i]).append("\n");
+        for (int i = 0; i < numEjercicios; i++)
+            sb.append(ejercicios[i]).append("\n");
         sb.append("Estiramientos: ").append(numEstiramientos).append("/").append(maxEstiramientos);
-        for (int i = 0; i < maxEstiramientos; i++)
+        for (int i = 0; i < numEstiramientos; i++)
             sb.append(estiramientos[i]).append("\n");
         return sb.toString();
     }
@@ -92,7 +96,7 @@ public class Rutina {
         sb.append(nombre).append(";");
         for (int i = 0; i < numEjercicios; i++) {
             if (i > 0) sb.append(",");
-            sb.append(ejericios[i]);
+            sb.append(ejercicios[i]);
         }
         sb.append(";");
         for (int i = 0; i < numEstiramientos; i++) {
