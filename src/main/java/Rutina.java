@@ -76,12 +76,30 @@ public class Rutina {
 
     @Override
     public String toString() {
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        StringBuilder sb = new StringBuilder();
+        sb.append("Rutina: ").append(nombre).append("\n");
+        sb.append("Ejercicios: ").append(numEjercicios).append("/").append(maxEjercicios);
+        for (int i = 0; i < maxEjercicios; i++)
+            sb.append(ejericios[i]).append("\n");
+        sb.append("Estiramientos: ").append(numEstiramientos).append("/").append(maxEstiramientos);
+        for (int i = 0; i < maxEstiramientos; i++)
+            sb.append(estiramientos[i]).append("\n");
+        return sb.toString();
     }
 
     public String toRawString() {
-        // Devuelve una representación en forma de cadena de la rutina sin formato, para guardar en archivo
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        StringBuilder sb = new StringBuilder();
+        sb.append(nombre).append(";");
+        for (int i = 0; i < numEjercicios; i++) {
+            if (i > 0) sb.append(",");
+            sb.append(ejericios[i]);
+        }
+        sb.append(";");
+        for (int i = 0; i < numEstiramientos; i++) {
+            if (i > 0) sb.append(",");
+            sb.append(estiramientos[i]);
+        }
+        return sb.toString();
     }
 
     public int getMaxEjercicios() {
