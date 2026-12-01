@@ -31,7 +31,7 @@ public class Rutina {
 
     public String[] getEstiramientos() {
         String[] copia = new String[numEstiramientos()];
-        for (int i = 0; i < numEjercicios; i++)
+        for (int i = 0; i < numEstiramientos; i++)
             copia[i] = estiramientos[i];
         return copia;
     }
@@ -53,19 +53,19 @@ public class Rutina {
             numEstiramientos++;
             return true;
         } else {
-            System.out.println("No se pueden añadir más estiramientos.\n");
+            System.out.print("No se pueden añadir más estiramientos.\n");
             return false;
         }
     }
 
     public boolean ejerciciosCompletos() {
-        if (numEjercicios == maxEjercicios)
+        if (numEjercicios >= maxEjercicios)
             return true;
         return false;
     }
 
     public boolean estiramientosCompletos() {
-        if (numEstiramientos == maxEstiramientos)
+        if (numEstiramientos >= maxEstiramientos)
             return true;
         return false;
     }
@@ -82,12 +82,12 @@ public class Rutina {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Rutina: ").append(nombre).append("\n");
-        sb.append("Ejercicios: ").append(numEjercicios).append("/").append(maxEjercicios);
+        sb.append("Ejercicios:").append("\n");
         for (int i = 0; i < numEjercicios; i++)
-            sb.append(ejercicios[i]).append("\n");
-        sb.append("Estiramientos: ").append(numEstiramientos).append("/").append(maxEstiramientos);
+            sb.append("- ").append(ejercicios[i]).append("\n");
+        sb.append("Estiramientos:").append("\n");
         for (int i = 0; i < numEstiramientos; i++)
-            sb.append(estiramientos[i]).append("\n");
+            sb.append(i+1 + ". ").append(estiramientos[i]).append("\n");
         return sb.toString();
     }
 
