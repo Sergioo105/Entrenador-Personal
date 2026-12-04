@@ -13,7 +13,7 @@ public class CatalogoDeRutinas {
     }
 
     public boolean agregarRutina(Rutina rutina) {
-        if (rutinas == null) {
+        if (rutina == null) {
             return false;
         }
         if (numRutinas < maxRutinasEnCatalogo) {
@@ -106,6 +106,15 @@ public class CatalogoDeRutinas {
     }
 
     public void eliminarRutina(Rutina seleccionada) {
-        // Elimina una rutina del catálogo
+        for (int i = 0; i < numRutinas; i++) {
+            if (rutinas[i] == seleccionada) {
+                for (int j = i; j < numRutinas - 1; j++) {
+                    rutinas[j] = rutinas[j + 1];
+                }
+                rutinas[numRutinas - 1] = null;
+                numRutinas--;
+                return;
+            }
+        }
     }
 }
