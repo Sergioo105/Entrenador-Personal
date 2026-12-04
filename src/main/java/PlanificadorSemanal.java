@@ -1,22 +1,64 @@
+import java.io.FileWriter;
 import java.io.IOException;
 
 public class PlanificadorSemanal {
 
+    private  Rutina[] entrenamientos;
+    private static final String[] dias = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
+
     public PlanificadorSemanal() {
-        // Inicialización del planificador semanal
+        this.entrenamientos = new Rutina[7];
     }
 
     public void agregarEntrenamiento(int dia, Rutina rutina) {
-        // Planifica una rutina en un día de la semana (0 = lunes ... 6 = domingo)
+        if (dia >= 0 && dia <= 6)
+            entrenamientos[dia] = rutina;
     }
 
     @Override
     public String toString() {
-        // Devuelve una representación en forma de tabla del planificador semanal
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        int maximo = 0;
+        for (int i = 0; i < 7; i++) {
+            if (dias[i].length() > maximo)
+                maximo = dias[i].length();
+            if (entrenamientos[i] != null && entrenamientos[i].getNombre().length() > maximo)
+                maximo = entrenamientos[i].getNombre().length();
+        }
+        int ancho = maximo + 1;
+        String separador = "";
+        for (int i = 0; i < 7* (ancho + 1); i++)
+            separador = separador + "-";
+
+        String cabecera = "";
+        for (int i = 0; i < 7; i++) {
+            cabecera = cabecera + " " + dias[i];
+            for (int j = dias[i].length(); j < ancho; j++)
+                cabecera = cabecera + " ";
+        }
+        String fila = "";
+        for (int i = 0; i < 7; i++) {
+            String texto = "";
+            if (entrenamientos[i] != null)
+                texto = entrenamientos[i].getNombre();
+            fila = fila + " " + texto;
+            for (int j = texto.length(); j < ancho; j++)
+                fila = fila + " ";
+        }
+        return separador + "\n" + cabecera + "\n" + separador + "\n" + fila + "\n" + separador + "\n\n";
     }
 
     public void guardarPlanEnArchivo(String nombreArchivo) throws IOException {
-        // Guarda el planificador semanal en un archivo de texto
+        FileWriter fw = new FileWriter(nombreArchivo);
+        try {
+            for (int i = 0; i < 7; i++) {
+                if (entrenamientos[i] != null) {
+                    fw.write(dias[i] + ": " + entrenamientos[i].getNombre() + "\n");
+                } else {
+                    fw.write(dias[i] + ": Descanso\n");
+                }
+            }
+        } finally {
+            fw.close();
+        }
     }
 }
