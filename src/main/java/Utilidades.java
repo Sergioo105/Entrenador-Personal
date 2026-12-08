@@ -36,6 +36,13 @@ public class Utilidades {
         return diaSemanaAPosicion(dia);
     }
 
+    /**
+     * Convierte la inicial de un día en su posición.
+     * Acepta mayúsculas y minúsculas.
+     *
+     * @param dia inicial del día
+     * @return posición 0-6, o -1 si es vacío, con más de un carácter o no válido
+     */
     public static int diaSemanaAPosicion(String dia) {
         if(dia == null){
             return -1;
@@ -61,6 +68,12 @@ public class Utilidades {
         }
     }
 
+    /**
+     * Convierte una posición 0-6 en el nombre del día.
+     *
+     * @param pos posición del día
+     * @return nombre del día, -1 si la posición no es válida
+     */
     public static String posicionADiaSemana(int pos) {
         switch (pos){
             case 0:
