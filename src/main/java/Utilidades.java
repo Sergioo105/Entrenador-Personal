@@ -11,29 +11,34 @@ public class Utilidades {
     }
 
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
-        int num;
-        do {
-            while (!teclado.hasNextInt()){
-                teclado.nextLine();
-                System.out.print(mensaje);
+        int numero = 0;
+        boolean valido = false;
+
+        while (!valido) {
+            System.out.print(mensaje);
+            String entrada = teclado.nextLine().trim();
+            try {
+                numero = Integer.parseInt(entrada);
+                if (numero >= minimo && numero <= maximo) {
+                    valido = true;
+                }
+            } catch (NumberFormatException e) {
             }
-            num = teclado.nextInt();
+        }
 
-        } while (num < minimo || num > maximo);
-
-        return num;
+        return numero;
     }
 
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
-        System.out.print(mensaje);
-        String dia= teclado.next().toUpperCase();
+        int posicion = -1;
 
-        while (!dia.equals("L") && !dia.equals("M") && !dia.equals("X") &&
-                !dia.equals("J") && !dia.equals("V") && !dia.equals("S") && !dia.equals("D")){
+        while (posicion == -1) {
             System.out.print(mensaje);
-            dia= teclado.next();
+            String entrada = teclado.nextLine().trim();
+            posicion = diaSemanaAPosicion(entrada);
         }
-        return diaSemanaAPosicion(dia);
+
+        return posicion;
     }
 
     /**
