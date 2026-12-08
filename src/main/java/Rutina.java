@@ -1,3 +1,9 @@
+/*
+Jimena González Páez bw0193
+Sergio Manrique González bw0290
+IWSIM 11
+ */
+
 public class Rutina {
 
     private String nombre;

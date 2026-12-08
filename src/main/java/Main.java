@@ -1,3 +1,9 @@
+/*
+Jimena González Páez bw0193
+Sergio Manrique González bw0290
+IWSIM 11
+ */
+
 public class Main {
     private static final String USO = "Uso: java Main <maxEjerciciosPorRutina> <maxEstiramientosPorRutina> "
             + "<maxRutinasEnCatalogo> [archivoRutinas]";
