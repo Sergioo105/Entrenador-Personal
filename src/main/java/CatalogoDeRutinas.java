@@ -6,12 +6,24 @@ public class CatalogoDeRutinas {
     private int numRutinas;
     private Rutina[] rutinas;
 
+    /**
+     * Crea un catálogo vacío.
+     *
+     * @param maxRutinasEnCatalogo número máximo de rutinas que puede almacenar
+     */
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
         this.maxRutinasEnCatalogo = maxRutinasEnCatalogo;
         this.numRutinas = 0;
         this.rutinas = new Rutina[this.maxRutinasEnCatalogo];
     }
 
+    /**
+     * Añade una rutina al final del catálogo.
+     * Si está completo muestra "No se pueden añadir más rutinas"; si la rutina es nullno muestra nada.
+     *
+     * @param rutina rutina a añadir
+     * @return true si se añadió o false si el catálogo está completo o la rutina es null
+     */
     public boolean agregarRutina(Rutina rutina) {
         if (rutina == null) {
             return false;
@@ -26,7 +38,13 @@ public class CatalogoDeRutinas {
         }
     }
 
-
+    /**
+     * Busca las rutinas cuyo nombre contiene el texto, sin distinguir mayúsculas de minúsculas.
+     * Un texto vacío devuelve todas las rutinas.
+     *
+     * @param texto texto a buscar en el nombre
+     * @return array con las coincidencias en orden de inserción; longitud 0 si no hay ninguna, nunca null
+     */
     public Rutina[] buscarRutinaPorNombre(String texto) {
         Rutina[] vacio = new Rutina[0];
         if (texto == null) {
@@ -52,6 +70,13 @@ public class CatalogoDeRutinas {
         return resultado;
     }
 
+    /**
+     * Guarda todas las rutinas en un fichero usando toRawString().
+     * Si el fichero existe, se sobreescribe.
+     *
+     * @param nombreArchivo ruta del fichero de destino
+     * @throws IOException si no se puede escribir en el fichero
+     */
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
         FileWriter fw = new FileWriter(nombreArchivo);
         try {
@@ -63,6 +88,17 @@ public class CatalogoDeRutinas {
         }
     }
 
+    /**
+     * Lee rutinas de un fichero y las añade al catálogo existente, sin vaciarlo. Ignora las
+     * líneas en blanco entre rutinas y deja de leer cuando el catálogo se llena.
+     * Los ejercicios o estiramientos que no caben se descartan
+     * mostrando los mensajes de exceso.
+     *
+     * @param nombreArchivo    ruta del fichero a leer
+     * @param maxEjercicios    capacidad de ejercicios de cada rutina cargada
+     * @param maxEstiramientos capacidad de estiramientos de cada rutina cargada
+     * @throws IOException si el fichero no existe o no se puede leer
+     */
     public void cargarRutinasDeArchivo(String nombreArchivo, int maxEjercicios, int maxEstiramientos) throws IOException {
         BufferedReader br = new BufferedReader(new FileReader(nombreArchivo));
         try {

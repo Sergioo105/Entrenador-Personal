@@ -8,6 +8,13 @@ public class Rutina {
     private int numEjercicios;
     private int numEstiramientos;
 
+    /**
+     * Crea una rutina vacía con las capacidades indicadas.
+     *
+     * @param nombre           nombre de la rutina
+     * @param maxEjercicios    número máximo de ejercicios
+     * @param maxEstiramientos número máximo de estiramientos
+     */
     public Rutina(String nombre, int maxEjercicios, int maxEstiramientos) {
         this.nombre = nombre;
         this.maxEjercicios = maxEjercicios;
@@ -36,6 +43,13 @@ public class Rutina {
         return copia;
     }
 
+    /**
+     * Añade un ejercicio al final de la lista.
+     * Si no queda capacidad, no lo añade y muestra "No se pueden añadir más ejercicios".
+     *
+     * @param ejercicio texto del ejercicio
+     * @return true si se añadió o false si la lista estaba completa
+     */
     public boolean agregarEjercicio(String ejercicio) {
         if (numEjercicios < maxEjercicios) {
             ejercicios[numEjercicios] = ejercicio;
@@ -47,6 +61,13 @@ public class Rutina {
         }
     }
 
+    /**
+     * Añade un estiramiento al final de la lista.
+     * Si no queda capacidad, no lo añade y muestra {@code No se pueden añadir más estiramientos.}.
+     *
+     * @param estiramiento texto del estiramiento
+     * @return true si se añadió o false si la lista estaba completa
+     */
     public boolean agregarEstiramiento(String estiramiento) {
         if (numEstiramientos < maxEstiramientos) {
             estiramientos[numEstiramientos] = estiramiento;

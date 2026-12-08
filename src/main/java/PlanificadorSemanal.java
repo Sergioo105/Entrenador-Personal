@@ -1,6 +1,11 @@
 import java.io.FileWriter;
 import java.io.IOException;
 
+
+/**
+ * Planificador semanal: como máximo una rutina por día.
+ * Las posiciones 0-6 representan de lunes a domingo; un día sin rutina es de descanso.
+ */
 public class PlanificadorSemanal {
 
     private  Rutina[] entrenamientos;
@@ -15,6 +20,13 @@ public class PlanificadorSemanal {
             entrenamientos[dia] = rutina;
     }
 
+    /**
+     * Devuelve el plan como tabla de una columna por día.
+     * El ancho de columna es la longitud del texto más largo entre las cabeceras y los nombres de rutina, más 1.
+     * La cadena termina en \n\n.
+     *
+     * @return tabla del plan semanal
+     */
     @Override
     public String toString() {
         int maximo = 0;
@@ -47,6 +59,13 @@ public class PlanificadorSemanal {
         return separador + "\n" + cabecera + "\n" + separador + "\n" + fila + "\n" + separador + "\n\n";
     }
 
+    /**
+     * Guarda el plan con una línea por día. Día: nombre de la rutina o Día: Descanso.
+     * Si el fichero existe, se sobreescribe.
+     *
+     * @param nombreArchivo ruta del fichero de destino
+     * @throws IOException si no se puede escribir en el fichero
+     */
     public void guardarPlanEnArchivo(String nombreArchivo) throws IOException {
         FileWriter fw = new FileWriter(nombreArchivo);
         try {
