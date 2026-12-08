@@ -29,7 +29,6 @@ public class InterfazUsuario {
         this.maxEstiramientos = maxEstiramientos;
         this.catalogo = new CatalogoDeRutinas(maxRutinasEnCatalogo);
         this.planificador = new PlanificadorSemanal();
-        // Inicialización de la herramienta de entrenamiento
     }
 
     /**
@@ -49,10 +48,18 @@ public class InterfazUsuario {
     public void iniciar() {
         Scanner scanner = new Scanner(System.in);
         menuPrincipal(scanner);
-        scanner.close();
     }
 
     private void menuPrincipal(Scanner scanner) {
+        int opcion;
+        do {
+            mostrarMenuPrincipal();
+            opcion = Utilidades.leerNumero(scanner, "Elige una opción: ", 1, OPCION_SALIR);
+            ejecutarOpcion(scanner, opcion);
+        } while (opcion != OPCION_SALIR);
+    }
+
+    private void mostrarMenuPrincipal() {
         System.out.println("--- Menú Principal ---");
         System.out.println("1. Agregar Rutina");
         System.out.println("2. Consultar/Editar Rutina");
@@ -62,6 +69,31 @@ public class InterfazUsuario {
         System.out.println("6. Guardar Plan Semanal");
         System.out.println("7. Salir");
         System.out.println();
+    }
+
+    private void ejecutarOpcion(Scanner scanner, int opcion) {
+        switch (opcion) {
+            case 1:
+                agregarRutina(scanner);
+                break;
+            case 2:
+                consultarRutina(scanner);
+                break;
+            case 3:
+                planificarEntrenamientos(scanner);
+                break;
+            case 4:
+                guardarRutinas(scanner);
+                break;
+            case 5:
+                cargarRutinas(scanner);
+                break;
+            case 6:
+                guardarPlanSemanal(scanner);
+                break;
+            default:
+                break;
+        }
     }
 
     private void agregarRutina(Scanner scanner) {
