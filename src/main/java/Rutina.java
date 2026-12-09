@@ -146,4 +146,30 @@ public class Rutina {
     public int getMaxEstiramientos() {
         return maxEstiramientos;
     }
+
+    public boolean eliminarEjercicio(int posicion){
+        for (int i = 0; i < numEjercicios; i++) {
+            if (i == posicion){
+                for (int j = i; j < numEjercicios - 1; j++) {
+                    ejercicios[j] = ejercicios[j+1];
+                }
+                ejercicios[numEjercicios - 1] = null;
+                numEjercicios--;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int buscarEjercicio(String texto){
+        if (texto == null){
+            return -1;
+        }
+        for (int i = 0; i < numEjercicios; i++) {
+            if (ejercicios[i].toLowerCase().contains(texto.toLowerCase())){
+                return i;
+            }
+        }
+        return -1;
+    }
 }
